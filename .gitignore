@@ -1,0 +1,27 @@
+# Dependências e build
+node_modules/
+dist/
+build/
+coverage/
+
+# Logs e artefatos de runtime
+*.log
+.nexus-control-app.pid
+
+# Ambiente (nunca versionar credenciais)
+.env*
+!.env.example
+
+# Pacotes e backups locais
+nexus_control.zip
+INSTALL/
+*.bak-*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Ferramentas de agente / notas locais
+graphify-out/
+.agent/
+IDEA.md
