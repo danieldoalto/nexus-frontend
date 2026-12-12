@@ -56,6 +56,7 @@ npm run build
 | `ALLOW_LOCAL_IP` | Permite acesso pela rede local (IP da máquina além de `localhost`) |
 | `ADMIN_USERNAME` / `ADMIN_PASSWORD` | Credenciais de login do painel |
 | `VITE_APP_TITLE` | Título exibido na aba do navegador |
+| `ALLOWED_HOSTS` | Hosts aceitos pelo dev server (vite), separados por vírgula. Default `localhost,127.0.0.1` |
 
 > **Troque `ADMIN_PASSWORD` antes de expor o painel na rede.** O valor de
 > `.env.example` é apenas um exemplo. O `.env` não é versionado.
@@ -63,8 +64,16 @@ npm run build
 ### `devices.json` (em `nexus-control-app/`)
 
 Lista de backends que o painel pode gerenciar. Cada item: `id`, `name`, `url`
-(base da API, ex.: `http://127.0.0.1:8001`). Vem com um único dispositivo `Local`;
-adicione os seus pela própria interface (sidebar → adicionar dispositivo).
+(base da API, ex.: `http://127.0.0.1:8001`).
+
+É **configuração local de cada instalação** e não é versionado: o repositório
+traz apenas `devices.json.example`. O instalador cria o `devices.json` a partir
+dele; se não existir, o painel inicia com a lista vazia e você adiciona os
+dispositivos pela interface (sidebar → adicionar dispositivo).
+
+```bash
+cp nexus-control-app/devices.json.example nexus-control-app/devices.json
+```
 
 ## Como rodar
 
@@ -87,7 +96,7 @@ que usa a porta do `.env` e grava o PID em `.nexus-control-app.pid`.
 ├── nexus-control-app/            # aplicação
 │   ├── server.ts                 # servidor Express + proxy /api/proxy
 │   ├── src/                      # React (componentes, páginas, tipos)
-│   ├── devices.json              # backends configurados
+│   ├── devices.json.example      # modelo da lista de backends (devices.json é local)
 │   ├── manage-app.sh             # start/stop/status em background
 │   ├── openapi.yaml              # contrato da API do backend
 │   └── .env.example              # modelo de configuração

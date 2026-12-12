@@ -67,6 +67,11 @@ else
     echo -e "${YELLOW}Aviso: .env.example nao encontrado.${NC}"
 fi
 
+if [ ! -f "devices.json" ] && [ -f "devices.json.example" ]; then
+    cp devices.json.example devices.json
+    echo -e "${GREEN}devices.json criado a partir do exemplo (adicione seus dispositivos no painel).${NC}"
+fi
+
 # 4. Dependencias + build
 echo -e "${YELLOW}[4/4] Instalando dependencias e compilando...${NC}"
 npm install

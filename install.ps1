@@ -62,6 +62,11 @@ if (Test-Path ".env") {
     Write-Host "Aviso: .env.example nao encontrado." -ForegroundColor DarkYellow
 }
 
+if (-not (Test-Path "devices.json") -and (Test-Path "devices.json.example")) {
+    Copy-Item "devices.json.example" "devices.json"
+    Write-Host "devices.json criado a partir do exemplo (adicione seus dispositivos no painel)." -ForegroundColor Green
+}
+
 # 4. Dependencias + build
 Write-Host "[4/4] Instalando dependencias e compilando..." -ForegroundColor Yellow
 npm install

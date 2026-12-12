@@ -12,6 +12,9 @@ coverage/
 .env*
 !.env.example
 
+# Lista de dispositivos é config local de cada instalação (modelo: devices.json.example)
+nexus-control-app/devices.json
+
 # Pacotes e backups locais
 nexus_control.zip
 INSTALL/
